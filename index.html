@@ -1,0 +1,847 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Курсы обучения вождению | Автошкола "ПРОдвижение" Красноярск</title>
+    <meta name="description" content="Обучение вождению на категории B и A в Красноярске. Интенсивные курсы, гибкий график, опытные инструкторы. Выбери свою программу!">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc;
+            color: #1A2C3E;
+            line-height: 1.5;
+            scroll-behavior: smooth;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* Header */
+        header {
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(2px);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px 0;
+            flex-wrap: wrap;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+        }
+
+        .logo-icon {
+            background: #E83C2E;
+            width: 42px;
+            height: 42px;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            color: white;
+            box-shadow: 0 8px 14px rgba(232, 60, 46, 0.2);
+        }
+
+        .logo h1 {
+            font-size: 1.5rem;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            color: #1A2C3E;
+        }
+
+        .logo span {
+            color: #E83C2E;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 32px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            font-weight: 600;
+            color: #1F2A40;
+            transition: 0.2s;
+            font-size: 1rem;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: #E83C2E;
+        }
+
+        .btn-header {
+            background: #E83C2E;
+            color: white;
+            border: none;
+            padding: 10px 24px;
+            border-radius: 40px;
+            font-weight: 700;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: 0.2s;
+            box-shadow: 0 4px 8px rgba(232, 60, 46, 0.2);
+        }
+
+        .btn-header:hover {
+            background: #c02c1f;
+            transform: scale(1.02);
+        }
+
+        /* Hero Section */
+        .hero-courses {
+            background: linear-gradient(135deg, #E83C2E 0%, #c02c1f 100%);
+            padding: 60px 0 80px;
+            color: white;
+            text-align: center;
+        }
+
+        .hero-courses h1 {
+            font-size: 3rem;
+            font-weight: 800;
+            margin-bottom: 16px;
+        }
+
+        .hero-courses p {
+            font-size: 1.2rem;
+            opacity: 0.95;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .breadcrumb {
+            margin-top: 24px;
+            font-size: 0.9rem;
+        }
+
+        .breadcrumb a {
+            color: rgba(255,255,255,0.8);
+            text-decoration: none;
+        }
+
+        .breadcrumb a:hover {
+            color: white;
+        }
+
+        /* Filters */
+        .filters {
+            background: white;
+            padding: 24px 0;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.04);
+            position: sticky;
+            top: 80px;
+            z-index: 90;
+        }
+
+        .filter-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            justify-content: center;
+        }
+
+        .filter-btn {
+            padding: 10px 24px;
+            border-radius: 40px;
+            border: 1px solid #e2e8f0;
+            background: white;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-family: inherit;
+            font-size: 0.9rem;
+        }
+
+        .filter-btn:hover {
+            border-color: #E83C2E;
+            color: #E83C2E;
+        }
+
+        .filter-btn.active {
+            background: #E83C2E;
+            color: white;
+            border-color: #E83C2E;
+        }
+
+        /* Courses Grid */
+        .courses-section {
+            padding: 60px 0 80px;
+        }
+
+        .courses-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
+            gap: 32px;
+        }
+
+        .course-card {
+            background: white;
+            border-radius: 28px;
+            overflow: hidden;
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        .course-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 24px 40px rgba(0, 0, 0, 0.1);
+        }
+
+        .course-badge {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: #E83C2E;
+            color: white;
+            padding: 6px 14px;
+            border-radius: 30px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            z-index: 2;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .course-img {
+            height: 240px;
+            background-size: cover;
+            background-position: center;
+            position: relative;
+        }
+
+        .course-img::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 80px;
+            background: linear-gradient(to top, rgba(0,0,0,0.3), transparent);
+        }
+
+        .course-info {
+            padding: 24px;
+        }
+
+        .course-title {
+            font-size: 1.6rem;
+            font-weight: 800;
+            margin-bottom: 8px;
+        }
+
+        .course-price {
+            display: flex;
+            align-items: baseline;
+            gap: 12px;
+            margin: 16px 0;
+        }
+
+        .current-price {
+            font-size: 2rem;
+            font-weight: 800;
+            color: #E83C2E;
+        }
+
+        .old-price {
+            font-size: 1.1rem;
+            color: #94a3b8;
+            text-decoration: line-through;
+        }
+
+        .course-duration {
+            display: inline-block;
+            background: #f1f5f9;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-bottom: 16px;
+        }
+
+        .course-hours {
+            display: flex;
+            gap: 24px;
+            margin: 16px 0;
+            padding: 12px 0;
+            border-top: 1px solid #e2e8f0;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .hour-item {
+            text-align: center;
+            flex: 1;
+        }
+
+        .hour-number {
+            font-size: 1.4rem;
+            font-weight: 800;
+            color: #E83C2E;
+        }
+
+        .hour-label {
+            font-size: 0.8rem;
+            color: #64748b;
+        }
+
+        .course-description {
+            color: #475569;
+            margin: 16px 0;
+            line-height: 1.5;
+        }
+
+        .course-features {
+            list-style: none;
+            margin: 16px 0;
+        }
+
+        .course-features li {
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.9rem;
+        }
+
+        .course-features i {
+            color: #E83C2E;
+            width: 20px;
+            font-size: 0.9rem;
+        }
+
+        .course-buttons {
+            display: flex;
+            gap: 12px;
+            margin-top: 20px;
+        }
+
+        .btn-primary {
+            background: #E83C2E;
+            color: white;
+            padding: 12px 24px;
+            border-radius: 40px;
+            font-weight: 700;
+            text-decoration: none;
+            transition: 0.2s;
+            display: inline-block;
+            border: none;
+            cursor: pointer;
+            flex: 1;
+            text-align: center;
+        }
+
+        .btn-primary:hover {
+            background: #c02c1f;
+            transform: translateY(-2px);
+        }
+
+        .btn-outline {
+            border: 2px solid #E83C2E;
+            color: #E83C2E;
+            padding: 10px 20px;
+            border-radius: 40px;
+            font-weight: 700;
+            text-decoration: none;
+            background: transparent;
+            transition: 0.2s;
+            display: inline-block;
+            cursor: pointer;
+            text-align: center;
+        }
+
+        .btn-outline:hover {
+            background: #E83C2E;
+            color: white;
+        }
+
+        /* No results */
+        .no-results {
+            text-align: center;
+            padding: 60px;
+            background: white;
+            border-radius: 32px;
+        }
+
+        .no-results i {
+            font-size: 64px;
+            color: #cbd5e1;
+            margin-bottom: 20px;
+        }
+
+        /* CTA Section */
+        .cta-section {
+            background: linear-gradient(135deg, #0F2027 0%, #1a2f38 100%);
+            padding: 60px 0;
+            color: white;
+            text-align: center;
+        }
+
+        .cta-section h2 {
+            font-size: 2rem;
+            margin-bottom: 16px;
+        }
+
+        .cta-buttons {
+            margin-top: 32px;
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.7);
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+        }
+
+        .modal-content {
+            background: white;
+            max-width: 500px;
+            width: 90%;
+            padding: 32px;
+            border-radius: 32px;
+            position: relative;
+        }
+
+        .modal-content h3 {
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+        }
+
+        .modal-content input,
+        .modal-content select {
+            width: 100%;
+            padding: 14px;
+            margin: 10px 0;
+            border: 1px solid #e2e8f0;
+            border-radius: 16px;
+            font-family: inherit;
+            font-size: 1rem;
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            font-size: 24px;
+            cursor: pointer;
+            color: #94a3b8;
+        }
+
+        /* Footer */
+        footer {
+            background: #0b161c;
+            padding: 40px 0;
+            color: #b0c4ce;
+        }
+
+        .footer-flex {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 30px;
+        }
+
+        @media (max-width: 768px) {
+            .hero-courses h1 {
+                font-size: 2rem;
+            }
+            .courses-grid {
+                grid-template-columns: 1fr;
+            }
+            .navbar {
+                flex-direction: column;
+                gap: 16px;
+            }
+            .nav-links {
+                gap: 20px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="container">
+        <div class="navbar">
+            <a href="#" class="logo">
+                <div class="logo-icon"><i class="fas fa-car"></i></div>
+                <h1>Автошкола <span>ПРОдвижение</span></h1>
+            </a>
+            <ul class="nav-links">
+                <li><a href="#">Главная</a></li>
+                <li><a href="#" class="active">Курсы</a></li>
+                <li><a href="#">Инструкторы</a></li>
+                <li><a href="#">Отзывы</a></li>
+                <li><a href="#">Контакты</a></li>
+            </ul>
+            <button class="btn-header" id="openModalBtn">+7 (391) 222-33-44</button>
+        </div>
+    </div>
+</header>
+
+<main>
+    <section class="hero-courses">
+        <div class="container">
+            <h1>Наши образовательные программы</h1>
+            <p>Выбери подходящий курс обучения и получи права мечты в Красноярске</p>
+            <div class="breadcrumb">
+                <a href="#">Главная</a> / <span>Курсы</span>
+            </div>
+        </div>
+    </section>
+
+    <section class="filters">
+        <div class="container">
+            <div class="filter-buttons">
+                <button class="filter-btn active" data-filter="all">Все курсы</button>
+                <button class="filter-btn" data-filter="car">Категория B</button>
+                <button class="filter-btn" data-filter="intensive">Интенсив</button>
+                <button class="filter-btn" data-filter="motorcycle">Категория A</button>
+                <button class="filter-btn" data-filter="weekend">Выходного дня</button>
+                <button class="filter-btn" data-filter="individual">Индивидуально</button>
+            </div>
+        </div>
+    </section>
+
+    <section class="courses-section">
+        <div class="container">
+            <div class="courses-grid" id="coursesGrid">
+                <!-- Карточка 1: Категория B (Автомат) -->
+                <div class="course-card" data-type="car">
+                    <div class="course-badge" style="background: #E83C2E;">Популярный</div>
+                    <div class="course-img" style="background-image: url('https://www.passion.ru/thumb/1280x720/smart/filters:quality(75)/imgs/2025/04/04/10/6777918/691878f154be188991d697dbf320e8cc8677e31e.jpg');"></div>
+                    <div class="course-info">
+                        <h3 class="course-title">Категория B (Автомат)</h3>
+                        <span class="course-duration"><i class="far fa-calendar-alt"></i> 2.5 месяца</span>
+                        <div class="course-price">
+                            <span class="current-price">29 900 ₽</span>
+                            <span class="old-price">39 900 ₽</span>
+                        </div>
+                        <div class="course-hours">
+                            <div class="hour-item"><div class="hour-number">56 ч</div><div class="hour-label">Теория</div></div>
+                            <div class="hour-item"><div class="hour-number">56 ч</div><div class="hour-label">Практика</div></div>
+                        </div>
+                        <p class="course-description">Обучение вождению на автомобилях с автоматической коробкой передач. Современный автопарк, опытные инструкторы, удобный график занятий.</p>
+                        <ul class="course-features">
+                            <li><i class="fas fa-check-circle"></i> Современные авто с АКПП</li>
+                            <li><i class="fas fa-check-circle"></i> Индивидуальный подход</li>
+                            <li><i class="fas fa-check-circle"></i> Подготовка к экзамену в ГИБДД</li>
+                        </ul>
+                        <div class="course-buttons">
+                            <button class="btn-primary enroll-btn" data-course="Категория B (Автомат)">Записаться</button>
+                            <a href="#" class="btn-outline">Подробнее</a>
+                        </div>
+                    </div>
+                </div>
+                <!-- Карточка 2: Категория B (Механика) -->
+                <div class="course-card" data-type="car">
+                    <div class="course-badge" style="background: #2E7D32;">Хит продаж</div>
+                    <div class="course-img" style="background-image: url('https://a.d-cd.net/7b7f26as-960.jpg');"></div>
+                    <div class="course-info">
+                        <h3 class="course-title">Категория B (Механика)</h3>
+                        <span class="course-duration"><i class="far fa-calendar-alt"></i> 2.5 месяца</span>
+                        <div class="course-price">
+                            <span class="current-price">28 900 ₽</span>
+                            <span class="old-price">38 900 ₽</span>
+                        </div>
+                        <div class="course-hours">
+                            <div class="hour-item"><div class="hour-number">56 ч</div><div class="hour-label">Теория</div></div>
+                            <div class="hour-item"><div class="hour-number">56 ч</div><div class="hour-label">Практика</div></div>
+                        </div>
+                        <p class="course-description">Классическое обучение вождению на автомобилях с механической коробкой передач. Полный курс для уверенного управления автомобилем.</p>
+                        <ul class="course-features">
+                            <li><i class="fas fa-check-circle"></i> Освоение работы с МКПП</li>
+                            <li><i class="fas fa-check-circle"></i> Опытные инструкторы</li>
+                            <li><i class="fas fa-check-circle"></i> Подготовка к экзамену</li>
+                        </ul>
+                        <div class="course-buttons">
+                            <button class="btn-primary enroll-btn" data-course="Категория B (Механика)">Записаться</button>
+                            <a href="#" class="btn-outline">Подробнее</a>
+                        </div>
+                    </div>
+                </div>
+                <!-- Карточка 3: Интенсив B (Экспресс) -->
+                <div class="course-card" data-type="intensive">
+                    <div class="course-badge" style="background: #F57C00;">Экспресс</div>
+                    <div class="course-img" style="background-image: url('https://avatars.mds.yandex.net/get-autoru-vos/5163818/293e9d94b64b9b50f8a09be3c1299fe6/584x438');"></div>
+                    <div class="course-info">
+                        <h3 class="course-title">Интенсив B (Экспресс)</h3>
+                        <span class="course-duration"><i class="far fa-calendar-alt"></i> 1.5 месяца</span>
+                        <div class="course-price">
+                            <span class="current-price">36 900 ₽</span>
+                            <span class="old-price">45 900 ₽</span>
+                        </div>
+                        <div class="course-hours">
+                            <div class="hour-item"><div class="hour-number">56 ч</div><div class="hour-label">Теория</div></div>
+                            <div class="hour-item"><div class="hour-number">70 ч</div><div class="hour-label">Практика</div></div>
+                        </div>
+                        <p class="course-description">Ускоренная программа обучения для тех, кто хочет быстро получить права. Индивидуальный график, увеличенное количество практических занятий.</p>
+                        <ul class="course-features">
+                            <li><i class="fas fa-check-circle"></i> Ускоренная программа</li>
+                            <li><i class="fas fa-check-circle"></i> Индивидуальный график</li>
+                            <li><i class="fas fa-check-circle"></i> Дополнительные часы практики</li>
+                        </ul>
+                        <div class="course-buttons">
+                            <button class="btn-primary enroll-btn" data-course="Интенсив B (Экспресс)">Записаться</button>
+                            <a href="#" class="btn-outline">Подробнее</a>
+                        </div>
+                    </div>
+                </div>
+                <!-- Карточка 4: Категория A (Мотоцикл) -->
+                <div class="course-card" data-type="motorcycle">
+                    <div class="course-badge" style="background: #9C27B0;">Сезонное</div>
+                    <div class="course-img" style="background-image: url('https://universalmotors.ru/motorcycles/benda/motorcycle-benda-funrider-125/1052105194729-sx1920x1080g368367.jpg');"></div>
+                    <div class="course-info">
+                        <h3 class="course-title">Категория A (Мотоцикл)</h3>
+                        <span class="course-duration"><i class="far fa-calendar-alt"></i> 1.5 месяца</span>
+                        <div class="course-price">
+                            <span class="current-price">24 500 ₽</span>
+                            <span class="old-price">29 900 ₽</span>
+                        </div>
+                        <div class="course-hours">
+                            <div class="hour-item"><div class="hour-number">24 ч</div><div class="hour-label">Теория</div></div>
+                            <div class="hour-item"><div class="hour-number">30 ч</div><div class="hour-label">Практика</div></div>
+                        </div>
+                        <p class="course-description">Обучение управлению мотоциклом. Профессиональные инструкторы, современная экипировка, безопасные площадки для занятий.</p>
+                        <ul class="course-features">
+                            <li><i class="fas fa-check-circle"></i> Экипировка в подарок</li>
+                            <li><i class="fas fa-check-circle"></i> Современные мотоциклы</li>
+                            <li><i class="fas fa-check-circle"></i> Безопасная площадка</li>
+                        </ul>
+                        <div class="course-buttons">
+                            <button class="btn-primary enroll-btn" data-course="Категория A (Мотоцикл)">Записаться</button>
+                            <a href="#" class="btn-outline">Подробнее</a>
+                        </div>
+                    </div>
+                </div>
+                <!-- Карточка 5: Категория B (Выходного дня) -->
+                <div class="course-card" data-type="weekend">
+                    <div class="course-badge" style="background: #00ACC1;">Для работающих</div>
+                    <div class="course-img" style="background-image: url('https://www.kt.kz/neofiles/serve-image/64cb3dca2abea1003fed5cad.jpeg');"></div>
+                    <div class="course-info">
+                        <h3 class="course-title">Категория B (Выходного дня)</h3>
+                        <span class="course-duration"><i class="far fa-calendar-alt"></i> 3 месяца</span>
+                        <div class="course-price">
+                            <span class="current-price">31 900 ₽</span>
+                            <span class="old-price">39 900 ₽</span>
+                        </div>
+                        <div class="course-hours">
+                            <div class="hour-item"><div class="hour-number">56 ч</div><div class="hour-label">Теория</div></div>
+                            <div class="hour-item"><div class="hour-number">56 ч</div><div class="hour-label">Практика</div></div>
+                        </div>
+                        <p class="course-description">Идеальный вариант для работающих. Занятия только по субботам и воскресеньям. Удобный график без отрыва от работы.</p>
+                        <ul class="course-features">
+                            <li><i class="fas fa-check-circle"></i> Только выходные дни</li>
+                            <li><i class="fas fa-check-circle"></i> Удобно для работающих</li>
+                            <li><i class="fas fa-check-circle"></i> Полный курс обучения</li>
+                        </ul>
+                        <div class="course-buttons">
+                            <button class="btn-primary enroll-btn" data-course="Категория B (Выходного дня)">Записаться</button>
+                            <a href="#" class="btn-outline">Подробнее</a>
+                        </div>
+                    </div>
+                </div>
+                <!-- Карточка 6: Индивидуальное вождение -->
+                <div class="course-card" data-type="individual">
+                    <div class="course-badge" style="background: #607D8B;">Доп. занятия</div>
+                    <div class="course-img" style="background-image: url('https://haiv.ru/upload/iblock/789/stoimost2.jpg');"></div>
+                    <div class="course-info">
+                        <h3 class="course-title">Индивидуальное вождение</h3>
+                        <span class="course-duration"><i class="far fa-calendar-alt"></i> за занятие</span>
+                        <div class="course-price">
+                            <span class="current-price">1 500 ₽</span>
+                            <span class="old-price">2 000 ₽</span>
+                        </div>
+                        <div class="course-hours">
+                            <div class="hour-item"><div class="hour-number">0 ч</div><div class="hour-label">Теория</div></div>
+                            <div class="hour-item"><div class="hour-number">1 ч</div><div class="hour-label">Практика</div></div>
+                        </div>
+                        <p class="course-description">Индивидуальные занятия с инструктором для повышения навыков вождения. Подготовка к экзамену, отработка сложных маршрутов.</p>
+                        <ul class="course-features">
+                            <li><i class="fas fa-check-circle"></i> Индивидуальный график</li>
+                            <li><i class="fas fa-check-circle"></i> Любой район города</li>
+                            <li><i class="fas fa-check-circle"></i> Отработка сложных участков</li>
+                        </ul>
+                        <div class="course-buttons">
+                            <button class="btn-primary enroll-btn" data-course="Индивидуальное вождение">Записаться</button>
+                            <a href="#" class="btn-outline">Подробнее</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="cta-section">
+        <div class="container">
+            <h2>Не нашли подходящий курс?</h2>
+            <p>Мы подберем индивидуальную программу обучения специально для вас</p>
+            <div class="cta-buttons">
+                <button class="btn-primary" id="consultBtn">Получить консультацию</button>
+                <a href="#" class="btn-outline" style="background: transparent; color: white; border-color: white;">Связаться с нами</a>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer>
+    <div class="container footer-flex">
+        <div>
+            <div class="logo-icon" style="background:#E83C2E; display: inline-flex; margin-bottom: 12px;"><i class="fas fa-car"></i></div>
+            <p>© 2025 Автошкола "ПРОдвижение"<br>Красноярск, ул. Ленина, 152</p>
+        </div>
+        <div>
+            <h4>Навигация</h4>
+            <ul style="list-style: none; margin-top: 8px;">
+                <li><a href="#" style="color:#b0c4ce; text-decoration: none;">Главная</a></li>
+                <li><a href="#" style="color:#b0c4ce; text-decoration: none;">Курсы</a></li>
+                <li><a href="#" style="color:#b0c4ce; text-decoration: none;">Инструкторы</a></li>
+                <li><a href="#" style="color:#b0c4ce; text-decoration: none;">Отзывы</a></li>
+                <li><a href="#" style="color:#b0c4ce; text-decoration: none;">Контакты</a></li>
+            </ul>
+        </div>
+        <div>
+            <h4>Контакты</h4>
+            <p><i class="fas fa-phone"></i> +7 (391) 222-33-44</p>
+            <p><i class="fab fa-whatsapp"></i> +7 (923) 111-22-33</p>
+            <p><i class="fab fa-telegram"></i> @avtoshkola_kras</p>
+        </div>
+    </div>
+</footer>
+
+<!-- Модальное окно записи -->
+<div id="enrollModal" class="modal">
+    <div class="modal-content">
+        <span class="close-modal">&times;</span>
+        <i class="fas fa-graduation-cap" style="font-size: 48px; color: #E83C2E;"></i>
+        <h3>Запись на курс</h3>
+        <p id="modalCourseName" style="color: #E83C2E; font-weight: 600;"></p>
+        <form id="enrollForm">
+            <input type="text" placeholder="Ваше имя" required>
+            <input type="tel" placeholder="+7 (___) ___-__-__" required>
+            <select required>
+                <option value="">Удобное время для связи</option>
+                <option>09:00 - 12:00</option>
+                <option>12:00 - 15:00</option>
+                <option>15:00 - 18:00</option>
+                <option>18:00 - 21:00</option>
+            </select>
+            <button type="submit" class="btn-primary" style="width: 100%;">Отправить заявку</button>
+        </form>
+        <p style="font-size: 0.8rem; color: #94a3b8; margin-top: 16px;">Наш менеджер свяжется с вами в течение 15 минут</p>
+    </div>
+</div>
+
+<script>
+    // Фильтрация курсов
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    const courses = document.querySelectorAll('.course-card');
+    
+    filterBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+            const filter = btn.dataset.filter;
+            filterBtns.forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            courses.forEach(course => {
+                if (filter === 'all' || course.dataset.type === filter) {
+                    course.style.display = 'block';
+                } else {
+                    course.style.display = 'none';
+                }
+            });
+        });
+    });
+    
+    // Модальное окно записи
+    const enrollModal = document.getElementById('enrollModal');
+    const enrollBtns = document.querySelectorAll('.enroll-btn');
+    const consultBtn = document.getElementById('consultBtn');
+    const modalCourseName = document.getElementById('modalCourseName');
+    
+    function openEnrollModal(courseName) {
+        modalCourseName.textContent = courseName;
+        enrollModal.style.display = 'flex';
+    }
+    
+    enrollBtns.forEach(btn => {
+        btn.addEventListener('click', (e) => {
+            const courseName = btn.dataset.course;
+            openEnrollModal(courseName);
+        });
+    });
+    
+    if(consultBtn) {
+        consultBtn.addEventListener('click', () => {
+            openEnrollModal('консультацию');
+        });
+    }
+    
+    // Закрытие модальных окон
+    document.querySelectorAll('.close-modal').forEach(close => {
+        close.addEventListener('click', () => {
+            enrollModal.style.display = 'none';
+        });
+    });
+    
+    window.addEventListener('click', (e) => {
+        if (e.target === enrollModal) enrollModal.style.display = 'none';
+    });
+    
+    // Отправка формы
+    const enrollForm = document.getElementById('enrollForm');
+    if (enrollForm) {
+        enrollForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            alert('✅ Заявка отправлена! Наш менеджер свяжется с вами в ближайшее время.');
+            enrollModal.style.display = 'none';
+            enrollForm.reset();
+        });
+    }
+    
+    // Кнопка телефона в хедере
+    const openModalBtn = document.getElementById('openModalBtn');
+    if (openModalBtn) {
+        openModalBtn.addEventListener('click', () => {
+            alert('📞 Позвоните нам: +7 (391) 222-33-44');
+        });
+    }
+</script>
+</body>
+</html>
